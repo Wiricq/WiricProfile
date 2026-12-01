@@ -15,9 +15,6 @@
             --accent-green: #39ff14;
             --accent-lime: #aaff00;
             --accent-emerald: #00ff88;
-            --neon-glow-sm: 0 0 10px rgba(57, 255, 20, 0.55);
-            --neon-glow-md: 0 0 22px rgba(57, 255, 20, 0.45), 0 0 42px rgba(0, 255, 136, 0.22);
-            --neon-glow-lg: 0 0 30px rgba(57, 255, 20, 0.65), 0 0 60px rgba(170, 255, 0, 0.3);
             --text-main: #ebffef;
             --text-muted: #8ce6a3;
             --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
@@ -44,7 +41,6 @@
             transition: padding 0.35s var(--ease-smooth);
         }
 
-        /* Живий фон theme.jpg із зеленим неоновим тонуванням */
         .live-bg {
             position: fixed;
             inset: -45px;
@@ -86,7 +82,6 @@
             animation-delay: -5s;
         }
 
-        /* Шар неонових зелених сніжинок на задньому фоні (позаду меню) */
         .snow-layer {
             position: fixed;
             inset: 0;
@@ -108,7 +103,6 @@
             pointer-events: none;
         }
 
-        /* Сонечко, що підглядає збоку екрану; натискання відкриває ./secret/secret.html */
         .peeking-sun {
             position: fixed;
             left: 0;
@@ -138,21 +132,11 @@
         }
 
         @keyframes sunPeekWiggle {
-            0% {
-                transform: translate3d(-115%, -50%, 0) rotate(-14deg);
-            }
-            22% {
-                transform: translate3d(-28%, -50%, 0) rotate(8deg);
-            }
-            45% {
-                transform: translate3d(-22%, -52%, 0) rotate(13deg);
-            }
-            70% {
-                transform: translate3d(-28%, -48%, 0) rotate(5deg);
-            }
-            100% {
-                transform: translate3d(-115%, -50%, 0) rotate(-14deg);
-            }
+            0% { transform: translate3d(-115%, -50%, 0) rotate(-14deg); }
+            22% { transform: translate3d(-28%, -50%, 0) rotate(8deg); }
+            45% { transform: translate3d(-22%, -52%, 0) rotate(13deg); }
+            70% { transform: translate3d(-28%, -48%, 0) rotate(5deg); }
+            100% { transform: translate3d(-115%, -50%, 0) rotate(-14deg); }
         }
 
         .peeking-sun img {
@@ -170,14 +154,8 @@
         }
 
         @keyframes cardReveal {
-            0% {
-                opacity: 0;
-                transform: translateY(18px) scale(0.98);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
+            0% { opacity: 0; transform: translateY(18px) scale(0.98); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
         }
 
         .container {
@@ -258,9 +236,7 @@
             z-index: 1;
         }
 
-        .socials-grid {
-            animation-delay: 0.2s;
-        }
+        .socials-grid { animation-delay: 0.2s; }
 
         .profile-card {
             position: relative;
@@ -292,9 +268,7 @@
             transition: transform 0.45s var(--ease-spring);
         }
 
-        .avatar-wrapper:hover {
-            transform: scale(1.03);
-        }
+        .avatar-wrapper:hover { transform: scale(1.03); }
 
         .avatar-ring {
             position: absolute;
@@ -306,9 +280,7 @@
             z-index: 0;
         }
 
-        @keyframes spinRing {
-            100% { transform: rotate(360deg); }
-        }
+        @keyframes spinRing { 100% { transform: rotate(360deg); } }
 
         .avatar-img {
             position: relative;
@@ -337,21 +309,11 @@
         }
 
         @keyframes statusPulse {
-            0%, 100% {
-                transform: scale(1);
-                box-shadow: 0 0 12px var(--accent-green);
-            }
-            50% {
-                transform: scale(1.18);
-                box-shadow: 0 0 22px var(--accent-lime), 0 0 34px var(--accent-green);
-            }
+            0%, 100% { transform: scale(1); box-shadow: 0 0 12px var(--accent-green); }
+            50% { transform: scale(1.18); box-shadow: 0 0 22px var(--accent-lime), 0 0 34px var(--accent-green); }
         }
 
-        .profile-text {
-            position: relative;
-            z-index: 4;
-            pointer-events: none;
-        }
+        .profile-text { position: relative; z-index: 4; pointer-events: none; }
 
         .floating-bubble {
             position: absolute;
@@ -520,14 +482,14 @@
         .vinyl-item[data-pos="2"] { transform: translateX(32px) scale(0.72); z-index: 1; opacity: 0.58; filter: brightness(0.6); }
         .vinyl-item[data-pos="1"]:hover { transform: translateX(23px) scale(0.9); opacity: 0.96; }
 
-        .vinyl-disc {
+.vinyl-disc {
             position: relative;
             width: 100%;
             height: 100%;
             border-radius: 50%;
-            background: radial-gradient(circle at center, #08120b 0%, #08120b 22%, #13291b 23%, #060f09 45%, #0f2417 65%, #030905 100%);
-            border: 2px solid rgba(57, 255, 20, 0.8);
-            box-shadow: -4px 0 18px rgba(0, 0, 0, 0.8), 0 0 22px rgba(57, 255, 20, 0.45);
+            background: radial-gradient(circle at center, #061a0c 0%, #0b2e15 21%, #165928 22%, #0c3618 44%, #1f7a38 66%, #07210e 100%);
+            border: 2px solid rgba(57, 255, 20, 0.9);
+            box-shadow: -4px 0 18px rgba(0, 0, 0, 0.75), 0 0 24px rgba(57, 255, 20, 0.55);
             display: flex;
             justify-content: center;
             align-items: center;
@@ -539,15 +501,14 @@
         .vinyl-item[data-pos="0"] .vinyl-disc.playing { animation-play-state: running; }
         @keyframes spinVinyl { 100% { transform: rotate(360deg); } }
 
-        .vinyl-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; z-index: 1; }
-
         .vinyl-grooves {
             position: absolute;
             inset: 0;
             border-radius: 50%;
-            background: 
-                repeating-radial-gradient(circle at center, rgba(0, 0, 0, 0.16) 0px, rgba(0, 0, 0, 0.16) 1px, transparent 1.5px, transparent 4px),
-                radial-gradient(circle at center, transparent 42%, rgba(0, 0, 0, 0.38) 100%);
+            background:
+                repeating-radial-gradient(circle at center, rgba(170, 255, 0, 0.13) 0px, rgba(170, 255, 0, 0.13) 1px, transparent 1.5px, transparent 4px),
+                conic-gradient(from 0deg, transparent 0deg 82deg, rgba(170, 255, 0, 0.24) 84deg 86deg, transparent 88deg 172deg, rgba(0, 255, 136, 0.22) 174deg 176deg, transparent 178deg 262deg, rgba(170, 255, 0, 0.24) 264deg 266deg, transparent 268deg 352deg, rgba(0, 255, 136, 0.22) 354deg 356deg, transparent 358deg 360deg),
+                radial-gradient(circle at center, transparent 27%, rgba(170, 255, 0, 0.28) 27.5%, transparent 28.5%, transparent 35%, rgba(57, 255, 20, 0.22) 35.5%, transparent 36.5%);
             z-index: 2;
             pointer-events: none;
         }
@@ -558,16 +519,16 @@
             width: 22px;
             height: 22px;
             border-radius: 50%;
-            background: rgba(5, 18, 10, 0.9);
-            border: 1.5px solid var(--accent-green);
+            background: rgba(14, 58, 26, 0.95);
+            border: 1.5px solid var(--accent-lime);
             display: flex;
             justify-content: center;
             align-items: center;
-            box-shadow: 0 0 10px rgba(57, 255, 20, 0.7);
+            box-shadow: 0 0 12px rgba(57, 255, 20, 0.8);
         }
 
-        .vinyl-hole { width: 7px; height: 7px; border-radius: 50%; background: #030905; }
-
+        .vinyl-hole { width: 7px; height: 7px; border-radius: 50%; background: #041207; }
+        .vinyl-hole { width: 7px; height: 7px; border-radius: 50%; background: #041207; }
         .track-info { flex: 1; min-width: 0; transition: opacity 0.35s var(--ease-smooth), transform 0.35s var(--ease-smooth); }
         .track-info.switching { opacity: 0; transform: translateY(8px); }
 
@@ -815,21 +776,18 @@
                 <div class="vinyl-stack" id="vinylStack">
                     <div class="vinyl-item" data-track="0" data-pos="0" onclick="selectTrack(0)">
                         <div class="vinyl-disc">
-                            <img src="cover1.jpg" alt="Harvey — Alex G" class="vinyl-cover" onerror="this.style.display='none'">
                             <div class="vinyl-grooves"></div>
                             <div class="vinyl-center"><div class="vinyl-hole"></div></div>
                         </div>
                     </div>
                     <div class="vinyl-item" data-track="1" data-pos="1" onclick="selectTrack(1)">
                         <div class="vinyl-disc">
-                            <img src="cover2.jpg" alt="Devil Town — Cavetown" class="vinyl-cover" onerror="this.style.display='none'">
                             <div class="vinyl-grooves"></div>
                             <div class="vinyl-center"><div class="vinyl-hole"></div></div>
                         </div>
                     </div>
                     <div class="vinyl-item" data-track="2" data-pos="2" onclick="selectTrack(2)">
                         <div class="vinyl-disc">
-                            <img src="cover3.jpg" alt="My Baby's Got to Go — Aircraft" class="vinyl-cover" onerror="this.style.display='none'">
                             <div class="vinyl-grooves"></div>
                             <div class="vinyl-center"><div class="vinyl-hole"></div></div>
                         </div>
