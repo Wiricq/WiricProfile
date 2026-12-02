@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Flower Bloom Intro — Green Neon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #030905;
+            --accent-green: #39ff14;
+            --accent-lime: #aaff00;
+            --accent-emerald: #00ff88;
+            --ease-bloom: cubic-bezier(0.22, 1, 0.36, 1);
+            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #ebffef;
+            font-family: 'Space Grotesk', sans-serif;
+            min-height: 100dvh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Контейнер інтро-анімації */
+        .flower-intro {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: radial-gradient(circle at center, #082611 0%, #041208 48%, #020703 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            transition: opacity 0.85s var(--ease-bloom), transform 0.95s var(--ease-bloom), visibility 0.85s;
+        }
+
+        .flower-intro.finished {
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(1.18);
+            pointer-events: none;
+        }
+
+        /* М'яке радіальне сяйво позаду квітки */
+        .ambient-aura {
+            position: absolute;
+            width: 380px;
+            height: 380px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(57, 255, 20, 0.32) 0%, rgba(0, 255, 136, 0.12) 45%, transparent 72%);
+            filter: blur(28px);
+            transform: scale(0.15);
+            opacity: 0;
+            animation: auraExpand 2.4s var(--ease-bloom) forwards;
+            pointer-events: none;
+        }
+
+        @keyframes auraExpand {
+            0% { transform: scale(0.15); opacity: 0; }
+            45% { opacity: 1; }
+            100% { transform: scale(1.35); opacity: 0.85; }
+        }
+
+        /* Сцена самої квітки */
+        .flower-stage {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: flowerFloat 3.6s ease-in-out infinite alternate;
+        }
+
+        @keyframes flowerFloat {
+            0% { transform: translateY(0px) rotate(0deg); }
+            100% { transform: translateY(-6px) rotate(3deg); }
+        }
+
+        /* Тонкі світлові кільця навколо */
+        .halo-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(57, 255, 20, 0.35);
+            box-shadow: 0 0 22px rgba(57, 255, 20, 0.25), inset 0 0 18px rgba(170, 255, 0, 0.18);
+            opacity: 0;
+            transform: scale(0.2);
+            pointer-events: none;
+        }
+
+        .halo-ring.r1 {
+            width: 220px;
+            height: 220px;
+            animation: ringRipple 2.2s var(--ease-bloom) 0.2s forwards;
+        }
+
+        .halo-ring.r2 {
+            width: 280px;
+            height: 280px;
+            border-style: dashed;
+            border-color: rgba(170, 255, 0, 0.32);
+            animation: ringRipple 2.5s var(--ease-bloom) 0.45s forwards, slowSpin 16s linear infinite;
+        }
+
+        @keyframes ringRipple {
+            0% { transform: scale(0.2); opacity: 0; }
+            40% { opacity: 0.9; }
+            100% { transform: scale(1); opacity: 0.55; }
+        }
+
+        @keyframes slowSpin {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Шари пелюсток */
+        .petal-layer {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Обгортка для кута кожної пелюстки */
+        .petal-slot {
+            position: absolute;
+            width: 0;
+            height: 0;
+            transform: rotate(var(--angle));
+        }
+
+        /* Зовнішні великі пелюстки */
+        .petal-outer {
+            position: absolute;
+            left: -34px;
+            bottom: 4px;
+            width: 68px;
+            height: 118px;
+            border-radius: 50% 50% 50% 50% / 68% 68% 32% 32%;
+            transform-origin: 50% 100%;
+            background: linear-gradient(
+                180deg,
+                rgba(170, 255, 0, 0.48) 0%,
+                rgba(57, 255, 20, 0.26) 45%,
+                rgba(6, 36, 15, 0.85) 100%
+            );
+            border: 1.5px solid rgba(170, 255, 0, 0.78);
+            box-shadow:
+                0 0 24px rgba(57, 255, 20, 0.38),
+                inset 0 8px 18px rgba(255, 255, 255, 0.35),
+                inset 0 -10px 20px rgba(0, 255, 136, 0.3);
+            backdrop-filter: blur(4px);
+            opacity: 0;
+            transform: scaleY(0.08) scaleX(0.25) translateY(10px);
+            animation: bloomOuter 1.55s var(--ease-bloom) var(--delay) forwards;
+        }
+
+        /* Прожилка всередині зовнішньої пелюстки */
+        .petal-outer::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: 10px;
+            width: 1.5px;
+            height: 68%;
+            transform: translateX(-50%);
+            background: linear-gradient(to top, rgba(57, 255, 20, 0.1), rgba(210, 255, 140, 0.85), transparent);
+            border-radius: 2px;
+        }
+
+        /* Середні пелюстки */
+        .petal-mid {
+            position: absolute;
+            left: -26px;
+            bottom: 2px;
+            width: 52px;
+            height: 88px;
+            border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%;
+            transform-origin: 50% 100%;
+            background: linear-gradient(
+                180deg,
+                rgba(205, 255, 110, 0.72) 0%,
+                rgba(57, 255, 20, 0.42) 52%,
+                rgba(8, 46, 20, 0.9) 100%
+            );
+            border: 1.5px solid rgba(210, 255, 120, 0.9);
+            box-shadow:
+                0 0 20px rgba(170, 255, 0, 0.48),
+                inset 0 6px 14px rgba(255, 255, 255, 0.55);
+            opacity: 0;
+            transform: scaleY(0.06) scaleX(0.22) translateY(8px);
+            animation: bloomMid 1.4s var(--ease-spring) var(--delay) forwards;
+        }
+
+        /* Внутрішні маленькі пелюстки біля серцевини */
+        .petal-inner {
+            position: absolute;
+            left: -17px;
+            bottom: 0;
+            width: 34px;
+            height: 54px;
+            border-radius: 50% 50% 50% 50% / 72% 72% 28% 28%;
+            transform-origin: 50% 100%;
+            background: linear-gradient(
+                180deg,
+                #e8ff99 0%,
+                rgba(170, 255, 0, 0.75) 55%,
+                rgba(16, 75, 32, 0.95) 100%
+            );
+            border: 1px solid #ffffff;
+            box-shadow: 0 0 18px rgba(170, 255, 0, 0.8);
+            opacity: 0;
+            transform: scaleY(0.05) scaleX(0.2);
+            animation: bloomInner 1.2s var(--ease-spring) var(--delay) forwards;
+        }
+
+        @keyframes bloomOuter {
+            0% {
+                opacity: 0;
+                transform: scaleY(0.08) scaleX(0.25) translateY(10px);
+            }
+            35% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 1;
+                transform: scaleY(1) scaleX(1) translateY(0px);
+            }
+        }
+
+        @keyframes bloomMid {
+            0% {
+                opacity: 0;
+                transform: scaleY(0.06) scaleX(0.22) translateY(8px);
+            }
+            40% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 1;
+                transform: scaleY(1) scaleX(1) translateY(0px);
+            }
+        }
+
+        @keyframes bloomInner {
+            0% {
+                opacity: 0;
+                transform: scaleY(0.05) scaleX(0.2);
+            }
+            45% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 1;
+                transform: scaleY(1) scaleX(1);
+            }
+        }
+
+        /* Сяюча серцевина квітки */
+        .flower-core {
+            position: relative;
+            z-index: 10;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #ffffff 0%, #d4ff70 35%, var(--accent-green) 72%, #0b3b18 100%);
+            border: 2px solid #ffffff;
+            box-shadow:
+                0 0 22px #ffffff,
+                0 0 42px var(--accent-lime),
+                0 0 70px var(--accent-green);
+            transform: scale(0);
+            animation: corePop 1s var(--ease-spring) 0.1s forwards, corePulse 1.8s ease-in-out 1.1s infinite alternate;
+        }
+
+        @keyframes corePop {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes corePulse {
+            0% { transform: scale(1); box-shadow: 0 0 22px #ffffff, 0 0 42px var(--accent-lime), 0 0 65px var(--accent-green); }
+            100% { transform: scale(1.14); box-shadow: 0 0 28px #ffffff, 0 0 54px var(--accent-lime), 0 0 88px var(--accent-green); }
+        }
+
+        /* Пилок / світлячки навколо квітки */
+        .pollen-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .pollen {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #eaff96;
+            box-shadow: 0 0 10px var(--accent-lime), 0 0 18px var(--accent-green);
+            opacity: 0;
+            animation: pollenFly 2.2s var(--ease-bloom) var(--pdelay) forwards;
+        }
+
+        @keyframes pollenFly {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.3);
+            }
+            30% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.1);
+            }
+        }
+
+        /* Напис під квіткою */
+        .intro-caption {
+            margin-top: 26px;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #ffffff, var(--accent-lime), var(--accent-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 14px rgba(57, 255, 20, 0.7));
+            opacity: 0;
+            transform: translateY(14px);
+            animation: captionRise 1s var(--ease-bloom) 1.05s forwards;
+        }
+
+        @keyframes captionRise {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Демо-фон основного сайту після завершення анімації */
+        .site-preview {
+            text-align: center;
+            padding: 24px;
+        }
+
+        .site-preview h2 {
+            font-size: 28px;
+            color: var(--accent-green);
+            text-shadow: 0 0 16px rgba(57, 255, 20, 0.5);
+            margin-bottom: 14px;
+        }
+
+        .replay-btn {
+            padding: 12px 24px;
+            border-radius: 14px;
+            border: 1px solid var(--accent-green);
+            background: rgba(57, 255, 20, 0.14);
+            color: var(--accent-lime);
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 0 18px rgba(57, 255, 20, 0.25);
+            transition: transform 0.25s var(--ease-spring), background 0.25s ease;
+        }
+
+        .replay-btn:hover {
+            background: rgba(57, 255, 20, 0.28);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ІНТРО-АНІМАЦІЯ РОЗКРИТТЯ КВІТКИ -->
+    <div class="flower-intro" id="flowerIntro">
+        <div class="ambient-aura"></div>
+
+        <div class="flower-stage" id="flowerStage">
+            <div class="halo-ring r1"></div>
+            <div class="halo-ring r2"></div>
+
+            <!-- Шари пелюсток генеруються скриптом для ідеальної симетрії -->
+            <div class="petal-layer" id="outerLayer"></div>
+            <div class="petal-layer" id="midLayer"></div>
+            <div class="petal-layer" id="innerLayer"></div>
+
+            <div class="pollen-layer" id="pollenLayer"></div>
+            <div class="flower-core"></div>
+        </div>
+
+        <div class="intro-caption">wiric</div>
+    </div>
+
+    <!-- ПРИКЛАД ВМІСТУ САЙТУ ПІСЛЯ ВІДКРИТТЯ -->
+    <main class="site-preview">
+        <h2>Сайт відкрився</h2>
+        <button class="replay-btn" onclick="replayBloom()">Повторити анімацію квітки</button>
+    </main>
+
+    <script>
+        const outerLayer = document.getElementById('outerLayer');
+        const midLayer = document.getElementById('midLayer');
+        const innerLayer = document.getElementById('innerLayer');
+        const pollenLayer = document.getElementById('pollenLayer');
+        const flowerIntro = document.getElementById('flowerIntro');
+
+        let hideTimeout = null;
+
+        function buildFlower() {
+            outerLayer.innerHTML = '';
+            midLayer.innerHTML = '';
+            innerLayer.innerHTML = '';
+            pollenLayer.innerHTML = '';
+
+            // 8 зовнішніх пелюсток
+            const outerCount = 8;
+            for (let i = 0; i < outerCount; i++) {
+                const slot = document.createElement('div');
+                slot.className = 'petal-slot';
+                slot.style.setProperty('--angle', `${(360 / outerCount) * i}deg`);
+
+                const petal = document.createElement('div');
+                petal.className = 'petal-outer';
+                petal.style.setProperty('--delay', `${0.18 + i * 0.055}s`);
+
+                slot.appendChild(petal);
+                outerLayer.appendChild(slot);
+            }
+
+            // 8 середніх пелюсток (зміщені на пів кроку)
+            const midCount = 8;
+            for (let i = 0; i < midCount; i++) {
+                const slot = document.createElement('div');
+                slot.className = 'petal-slot';
+                slot.style.setProperty('--angle', `${(360 / midCount) * i + 22.5}deg`);
+
+                const petal = document.createElement('div');
+                petal.className = 'petal-mid';
+                petal.style.setProperty('--delay', `${0.48 + i * 0.05}s`);
+
+                slot.appendChild(petal);
+                midLayer.appendChild(slot);
+            }
+
+            // 6 внутрішніх пелюсток біля центру
+            const innerCount = 6;
+            for (let i = 0; i < innerCount; i++) {
+                const slot = document.createElement('div');
+                slot.className = 'petal-slot';
+                slot.style.setProperty('--angle', `${(360 / innerCount) * i + 15}deg`);
+
+                const petal = document.createElement('div');
+                petal.className = 'petal-inner';
+                petal.style.setProperty('--delay', `${0.75 + i * 0.045}s`);
+
+                slot.appendChild(petal);
+                innerLayer.appendChild(slot);
+            }
+
+            // 18 світних частинок пилку, що розлітаються при розкритті
+            const pollenCount = 18;
+            for (let i = 0; i < pollenCount; i++) {
+                const p = document.createElement('span');
+                p.className = 'pollen';
+                const angle = (Math.PI * 2 * i) / pollenCount + (Math.random() * 0.3);
+                const dist = 95 + Math.random() * 75;
+                p.style.setProperty('--tx', `${(Math.cos(angle) * dist).toFixed(1)}px`);
+                p.style.setProperty('--ty', `${(Math.sin(angle) * dist).toFixed(1)}px`);
+                p.style.setProperty('--pdelay', `${0.55 + Math.random() * 0.55}s`);
+                pollenLayer.appendChild(p);
+            }
+        }
+
+        function startIntroSequence() {
+            clearTimeout(hideTimeout);
+            flowerIntro.classList.remove('finished');
+            buildFlower();
+
+            // Через 2.7 секунди квітка повністю розкрилась — плавно відкриваємо сайт
+            hideTimeout = setTimeout(() => {
+                flowerIntro.classList.add('finished');
+            }, 2700);
+        }
+
+        function replayBloom() {
+            startIntroSequence();
+        }
+
+        window.addEventListener('DOMContentLoaded', startIntroSequence);
+    </script>
+</body>
+</html>
